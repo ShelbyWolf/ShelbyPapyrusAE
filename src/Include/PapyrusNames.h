@@ -47,6 +47,7 @@ namespace PapyrusNames {
 
     // --- System ---
     static const char* fDoesPluginExist = "DoesPluginExist";
+    static const char* fDoesPluginExistExtension = "DoesFileExistWithExtension";
 
     //  EVENTS - PLAYER (registered with Quest only)
 

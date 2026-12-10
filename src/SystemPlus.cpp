@@ -17,7 +17,7 @@ namespace SystemPlus {
     }
 
     bool DoesFileExistWithExtension(const std::filesystem::path& a_dirPath, std::string a_extension, std::string a_fileName) {
-        if (a_fileName.empty() || a_dirPath.empty() || a_extension.empty()) {
+        if (a_fileName.empty() || a_extension.empty()) {
             return false;
         }
 
@@ -41,7 +41,12 @@ namespace SystemPlus {
         return DoesExist(a_dllName.c_str());
     }
 
+    bool DoesFileExistExtension(RE::StaticFunctionTag*, RE::BSFixedString a_dirPath, RE::BSFixedString a_extension, RE::BSFixedString a_fileName) {
+        return DoesFileExistWithExtension(a_dirPath.c_str(), a_extension.c_str(), a_fileName.c_str());
+    }
+
     void Register(RE::BSScript::IVirtualMachine* a_vm) {
         a_vm->RegisterFunction(PapyrusNames::fDoesPluginExist, PapyrusNames::PapyrusSystemScript, DoesPluginExist);
+        a_vm->RegisterFunction(PapyrusNames::fDoesPluginExistExtension, PapyrusNames::PapyrusSystemScript, DoesFileExistExtension);
     }
 }

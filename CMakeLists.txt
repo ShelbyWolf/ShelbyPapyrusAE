@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(ShelbyPapyrusAE VERSION 1.3.0 LANGUAGES CXX C RC)
+project(ShelbyPapyrusAE VERSION 1.3.3 LANGUAGES CXX C RC)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
