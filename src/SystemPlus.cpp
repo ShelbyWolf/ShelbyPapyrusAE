@@ -1,18 +1,40 @@
 #include "SystemPlus.h"
 #include "Include/PapyrusNames.h"
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
+#include <string>
 
 namespace SystemPlus {
-    bool DoesExist(std::string dllName) {
-        if (dllName.empty()) return false;
+    bool EndsWithCaseInsensitive(std::string_view str, std::string_view suffix) {
+        if (str.size() < suffix.size()) return false;
+        return std::equal(suffix.rbegin(), suffix.rend(), str.rbegin(),
+            [](char a, char b) {
+                return std::tolower(static_cast<unsigned char>(a)) ==
+                       std::tolower(static_cast<unsigned char>(b));
+            });
+    }
 
-        if (!dllName.ends_with(".dll") && !dllName.ends_with(".DLL")) {
-            dllName += ".dll";
+    bool DoesFileExistWithExtension(const std::filesystem::path& a_dirPath, std::string a_extension, std::string a_fileName) {
+        if (a_fileName.empty() || a_dirPath.empty() || a_extension.empty()) {
+            return false;
+        }
+
+        if (a_extension.front() != '.') {
+            a_extension.insert(0, 1, '.');
+        }
+
+        if (!EndsWithCaseInsensitive(a_fileName, a_extension)) {
+            a_fileName += a_extension;
         }
 
         std::error_code ec;
-        return std::filesystem::exists(std::filesystem::path("Data/SKSE/Plugins") / dllName, ec);
+        return std::filesystem::exists(a_dirPath / a_fileName, ec);
+    }
+
+    bool DoesExist(std::string a_dllName) {
+        return DoesFileExistWithExtension("Data/SKSE/Plugins", ".dll", std::move(a_dllName));
     }
 
     bool DoesPluginExist(RE::StaticFunctionTag*, RE::BSFixedString a_dllName) {
