@@ -54,6 +54,20 @@ Function RegisterSexChanged(Quest akQuest) Global Native
 Function UnregisterSexChanged(Quest akQuest) Global Native
 
 ;/
+    Registers akQuest to receive OnPlayerFoodConsumed when the player's eats anything that is considered food.
+    (Examples: Potions, Foods & Drinks.
+
+    E.g:
+    RegisterFoodConsumed(Self)
+
+    Event OnPlayerFoodConsumed(orm akFood)
+        Debug.Notification("Player has eaten a " + akFood.GetName())
+    EndEvent
+/;
+Function RegisterFoodConsumed(Quest akQuest) Global Native
+Function UnregisterFoodConsumed(Quest akQuest) Global Native
+
+;/
     Registers akQuest to receive OnActorBleedout when akActor enters bleedout.
     Pass None as akActor to receive the event for ANY actor.
     Event OnActorBleedout(Actor akActor)
