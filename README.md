@@ -1,4 +1,4 @@
-This library is built on CommonLibSSE-NG (by alandtse), and is therefore licensed under GPL-3.0-or-later.
+This library is built using CommonLibSSE-NG (by alandtse), and is therefore licensed under GPL-3.0-or-later.
 See COPYING.txt and NOTICE.txt for details.
 
 ShelbyPapyrusAE
