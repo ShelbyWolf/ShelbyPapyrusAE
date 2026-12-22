@@ -72,6 +72,11 @@ namespace PapyrusNames {
     static const char* kRegisterSexChangedName    = "RegisterSexChanged";
     static const char* kUnregisterSexChangedName  = "UnregisterSexChanged";
 
+    // --- Food Consumed ---
+    static const char* kPlayerFoodConsumedEventName = "OnPlayerFoodConsumed";
+    static const char* kRegisterFoodConsumedName = "RegisterFoodConsumed";
+    static const char* kUnregisterFoodConsumedName = "UnregisterFoodConsumed";
+
     // --- Werewolf feeding ---
     static const char* kPlayerWWFeedingRegistryName = "WWFeedingEvents";
     static const char* kPlayerWWFeedingEventName    = "OnPlayerWerewolfFeeding";

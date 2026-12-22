@@ -13,6 +13,7 @@
 #include "Events/OnWeatherChanged.h"
 #include "Events/OnActorDialogue.h"
 #include "Version.h"
+#include "Events/OnFoodConsumed.h"
 
 extern "C" __declspec(dllexport) constinit auto SKSEPlugin_Version = []() {
     SKSE::PluginVersionData v{};
@@ -44,6 +45,7 @@ bool RegisterFunctions(RE::BSScript::IVirtualMachine* a_vm) {
     OnPlayerHarvestedPlant::Register(a_vm);
     OnWeatherChanged::Register(a_vm);
     OnActorDialogue::Register(a_vm);
+    OnFoodConsumed::Register(a_vm);
     return true;
 }
 
@@ -76,6 +78,7 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
                 OnPlayerHarvestedPlant::RegisterEvents();
                 OnWeatherChanged::RegisterEvents();
                 OnActorDialogue::RegisterEvents();
+                OnFoodConsumed::RegisterEvents();
             break;
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:
