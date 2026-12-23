@@ -83,6 +83,11 @@ namespace PapyrusNames {
     static const char* kRegisterHarvestedPlantName    = "RegisterHarvestedPlant";
     static const char* kUnregisterHarvestedPlantName  = "UnregisterHarvestedPlant";
 
+    // --- Food Consumed ---
+    static const char* kPlayerFoodConsumedEventName = "OnPlayerFoodConsumed";
+    static const char* kRegisterFoodConsumedName    = "RegisterFoodConsumed";
+    static const char* kUnregisterFoodConsumedName  = "UnregisterFoodConsumed";
+
     //  EVENTS - ACTOR (registered with Quest + Actor, None = any actor)
 
     // --- Dialogue ---
