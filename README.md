@@ -1,18 +1,17 @@
-This library is built using CommonLibSSE-NG (by alandtse), and is therefore licensed under GPL-3.0-or-later.
-See COPYING.txt and NOTICE.txt for details.
+# ShelbyPapyrusAE
 
-ShelbyPapyrusAE
-Copyright (C) 2026 ShelbyWolf
+An SKSE64 Papyrus extender plugin for **The Elder Scrolls V: Skyrim Special Edition / Anniversary Edition**, built with [CommonLibSSE-NG](https://github.com) (by alandtse).
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+## Requirements
+* **Skyrim Special Edition / Anniversary Edition**
+* **SKSE64**
+* **Address Library for SKSE Plugins**
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+## Building from Source
+1. Clone this repository with submodules (`git clone --recursive`).
+2. Configure and build using **CMake** (Visual Studio 2022 / MSVC).
+3. Copy the compiled `.dll` into `Data\SKSE\Plugins\` and the Papyrus `.psc` / `.pex` files into `Data\Source\Scripts\` and `Data\Scripts\`.
 
-You should have received a copy of the GNU General Public License
-along with this program (COPYING.txt). If not, see <https://www.gnu.org/licenses/>.
+## License
+
+This project is built using **CommonLibSSE-NG** (by alandtse) and is licensed under **GPL-3.0-or-later**. See `COPYING.txt` and `NOTICE.txt` for full details.
