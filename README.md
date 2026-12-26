@@ -9,7 +9,7 @@ An SKSE64 Papyrus extender plugin for **The Elder Scrolls V: Skyrim Special Edit
 
 ## Building from Source
 1. Clone this repository with submodules (`git clone --recursive`).
-2. Configure and build using **CMake** (Visual Studio 2022 / MSVC).
+2. Configure and build using **CMake** (Visual Studio 2022 / MSVC or CLion).
 3. Copy the compiled `.dll` into `Data\SKSE\Plugins\` and the Papyrus `.psc` / `.pex` files into `Data\Source\Scripts\` and `Data\Scripts\`.
 
 ## License
